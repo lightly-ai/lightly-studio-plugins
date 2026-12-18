@@ -140,7 +140,7 @@ class SAM3SegmentationOperator(BaseOperator):
         # `facebook/sam3` may resolve to the video processor through AutoProcessor in
         # recent `transformers` builds. Load the image SAM3 classes explicitly so
         # text-prompted image segmentation stays on the correct code path.
-        self._model = Sam3Model.from_pretrained(model_id).to(device).eval()  # type: ignore[arg-type]
+        self._model = Sam3Model.from_pretrained(model_id).to(device).eval()  # type: ignore[arg-type,unused-ignore]
         self._processor = Sam3Processor.from_pretrained(model_id)
         self._model_device = device
         self._loaded_model_id = model_id
