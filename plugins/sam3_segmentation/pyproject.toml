@@ -6,9 +6,9 @@ requires-python = ">=3.10"
 dependencies = [
     "lightly_studio>=1.0.5",
     "torch",
-    # For why to avoid transformers 5.10, see
-    # https://github.com/huggingface/transformers/issues/46402
-    "transformers>=4.57.2,<5.10",
+    # transformers 5.10 does not load the SAM3 text encoder weights, see
+    # https://github.com/huggingface/transformers/issues/46402. Fixed in 5.11.0.
+    "transformers>=4.57.2,!=5.10.*",
     "Pillow",
     "numpy",
     "huggingface-hub>=0.34",
